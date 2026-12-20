@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VR FITNESS – Train inside the headset</title>
+<meta name="claude:search" content="Website for VR FITNESS, a virtual-reality gym. Visitors check live open and close times, compare monthly membership fees, register or log in, see their approval status, pay fees and review payment history. Bold cobalt and mint studio design, similar to a premium fitness-club member portal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e1240;--bg:#edeff7;--surface:#fff;--cobalt:#3340ff;--mint:#6ff2cf;--mute:#5a6088;--line:#d5d9ec;--ok:#0a8f6a;--warn:#b86a00;--bad:#c52d4a;--on-cobalt:#fff;
+--d:'Unbounded','Arial Black',Impact,sans-serif;--b:'Instrument Sans','Helvetica Neue',Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#eceeff;--bg:#0b0e33;--surface:#141a52;--mute:#9aa1d6;--line:#2b3380;--cobalt:#6a74ff;--ok:#4be0b4;--warn:#ffb54d;--bad:#ff7b94}}
+:root[data-theme="dark"]{--ink:#eceeff;--bg:#0b0e33;--surface:#141a52;--mute:#9aa1d6;--line:#2b3380;--cobalt:#6a74ff;--ok:#4be0b4;--warn:#ffb54d;--bad:#ff7b94}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;height:100%;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--b);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:19;background:var(--bg)}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font:900 20px var(--d);text-decoration:none;letter-spacing:-.02em}
+.logo b{color:var(--cobalt);font-weight:900}
+nav ul{display:flex;gap:28px;list-style:none;padding:0}
+nav ul a{text-decoration:none;font-weight:500;font-size:15px;color:var(--mute)}
+nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:600 15px var(--b);padding:14px 24px;border-radius:999px;background:var(--cobalt);color:var(--on-cobalt);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -8px var(--cobalt)}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.alt:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn[disabled]{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.hero{padding:72px 0 56px;position:relative;overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:1.3fr .8fr;gap:48px;align-items:end}
+h1{font:900 clamp(40px,7.4vw,96px)/.98 var(--d);letter-spacing:-.045em}
+h1 span{display:block;color:var(--cobalt)}
+.lede{max-width:48ch;margin:28px 0 36px;font-size:19px;color:var(--mute)}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.live{background:var(--ink);color:var(--bg);border-radius:28px;padding:32px;position:relative;overflow:hidden}
+:root[data-theme="dark"] .live,.live{--lt:var(--bg)}
+.live .ring{position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:2px solid var(--mint);opacity:.35}
+.live .ring.r2{right:-20px;top:-20px;width:140px;height:140px;opacity:.6}
+.pulse{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 var(--mint);animation:p 2s infinite}
+.dot.off{background:#ff7b94;animation:none}
+@keyframes p{70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.live .big{font:900 clamp(34px,4vw,52px)/1 var(--d);margin:22px 0 10px;letter-spacing:-.04em}
+.live p{opacity:.75;font-size:15px}
+section{padding:88px 0}
+h2{font:700 clamp(28px,4vw,46px)/1.08 var(--d);letter-spacing:-.035em;margin-bottom:14px;max-width:18ch}
+.sub{color:var(--mute);max-width:56ch;margin-bottom:44px}
+.hours{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.rows{border-top:1.5px solid var(--ink)}
+.row{display:flex;justify-content:space-between;padding:18px 4px;border-bottom:1px solid var(--line);font-weight:500}
+.row.today{background:var(--ink);color:var(--bg);padding:18px 18px;border-radius:14px;border:0;margin:6px 0}
+.row span:last-child{font-variant-numeric:tabular-nums}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:36px 30px;display:flex;flex-direction:column}
+.plan.hot{background:var(--cobalt);color:#fff;border-color:var(--cobalt);transform:translateY(-14px)}
+.plan h3{font:700 18px var(--d);letter-spacing:-.02em}
+.price{font:900 46px/1 var(--d);margin:22px 0 4px;letter-spacing:-.05em}
+.price small{font:500 15px var(--b);letter-spacing:0;opacity:.7}
+.plan ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:10px;font-size:15.5px;flex:1}
+.plan li::before{content:"✓";margin-right:10px;color:var(--ok);font-weight:700}
+.plan.hot li::before{color:var(--mint)}
+.plan .btn{background:var(--ink);color:var(--bg)}
+.plan.hot .btn{background:var(--mint);color:#0e1240}
+.fine{margin-top:26px;color:var(--mute);font-size:14.5px}
+.portal{background:var(--ink);color:var(--bg);border-radius:40px;padding:56px;--line:#2b3380;--mute:#a9b0e6}
+.portal h2{max-width:none}
+.pgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+.card{background:var(--surface);color:var(--ink);border-radius:28px;padding:32px;--mute:#5a6088;--line:#d5d9ec}
+:root[data-theme="dark"] .card,.card{--surface2:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card{background:#fff;color:#0e1240}}
+:root[data-theme="dark"] .card{background:#fff;color:#0e1240}
+.tabs{display:flex;gap:6px;background:#edeff7;padding:5px;border-radius:999px;margin-bottom:26px}
+.tabs button{flex:1;border:0;background:transparent;font:600 15px var(--b);padding:11px;border-radius:999px;cursor:pointer;color:#5a6088}
+.tabs button[aria-selected="true"]{background:#0e1240;color:#fff}
+label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
+input,select{width:100%;font:400 16px var(--b);padding:13px 16px;border-radius:14px;border:1.5px solid #d5d9ec;background:#fff;color:#0e1240}
+input:focus,select:focus{outline:3px solid #3340ff55;border-color:#3340ff}
+.msg{min-height:22px;margin-top:14px;font-size:14.5px;font-weight:500;color:#c52d4a}
+.card .btn{width:100%;margin-top:10px;background:#3340ff;color:#fff}
+.card .btn.alt{background:transparent;color:#0e1240}
+.hide{display:none!important}
+.perks{display:grid;gap:22px;align-content:start}
+.perks div{border-top:1px solid var(--line);padding-top:18px}
+.perks b{font:700 18px var(--d);display:block;margin-bottom:6px;letter-spacing:-.02em;color:#fff}
+.perks p{color:var(--mute);font-size:15.5px}
+.dash h3{font:700 22px var(--d);letter-spacing:-.03em}
+.who{color:#5a6088;font-size:14.5px;margin:4px 0 22px}
+.status{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.tile{border:1.5px solid #d5d9ec;border-radius:20px;padding:18px}
+.tile small{color:#5a6088;font-size:13.5px;font-weight:500}
+.badge{display:inline-block;margin-top:8px;padding:6px 14px;border-radius:999px;font-weight:600;font-size:14px}
+.b-ok{background:#d4f7ea;color:#0a6e51}.b-warn{background:#ffe9c7;color:#8a4e00}.b-bad{background:#ffdbe3;color:#a31f3a}
+.steps{display:flex;gap:0;margin:6px 0 22px;list-style:none;padding:0}
+.steps li{flex:1;font-size:13.5px;font-weight:500;color:#5a6088;padding-top:14px;border-top:4px solid #d5d9ec}
+.steps li.on{border-color:#3340ff;color:#0e1240;font-weight:600}
+.steps li.done{border-color:#0a8f6a;color:#0e1240}
+.fee{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.fee strong{font:900 30px var(--d);letter-spacing:-.04em}
+.hint{font-size:13.5px;color:#5a6088;margin:6px 0 18px}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px}
+.tbl th{text-align:left;color:#5a6088;font-weight:500;padding:8px 6px;border-bottom:1.5px solid #0e1240}
+.tbl td{padding:12px 6px;border-bottom:1px solid #d5d9ec}
+.scroll{overflow-x:auto}
+.link{background:none;border:0;color:#3340ff;font:600 14px var(--b);cursor:pointer;padding:6px 0;text-decoration:underline}
+dialog{border:0;border-radius:28px;padding:32px;max-width:440px;width:calc(100% - 32px);background:#fff;color:#0e1240}
+dialog::backdrop{background:#0e1240cc}
+.opt{display:flex;gap:12px;align-items:center;border:1.5px solid #d5d9ec;border-radius:16px;padding:14px 16px;margin-top:10px;cursor:pointer;font-weight:500}
+.opt input{width:auto}
+.opt:has(input:checked){border-color:#3340ff;background:#eef0ff}
+footer{padding:48px 0 64px;border-top:1px solid var(--line);color:var(--mute);font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:900px){nav ul{display:none}.hero .grid,.hours,.pgrid,.plans{grid-template-columns:1fr}.plan.hot{transform:none}.portal{padding:28px 20px;border-radius:28px}section{padding:60px 0}.status{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Main">
+<a class="logo" href="#top">VR<b>FIT</b>NESS</a>
+<ul><li><a href="#hours">Hours</a></li><li><a href="#plans">Membership</a></li><li><a href="#portal">Member portal</a></li></ul>
+<a class="btn" href="#portal">Join now</a></nav></div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap grid">
+<div>
+<h1>Move in another world.<span>Sweat in this one.</span></h1>
+<p class="lede">VR FITNESS is a headset-first gym. Box, climb and row inside immersive worlds, then manage your membership and fees online in under a minute.</p>
+<div class="cta"><a class="btn" href="#portal">Register as a member</a><a class="btn alt" href="#plans">See membership fees</a></div>
+</div>
+<aside class="live" aria-live="polite"><i class="ring"></i><i class="ring r2"></i>
+<span class="pulse"><i class="dot" id="dot"></i><span id="stat">Checking…</span></span>
+<div class="big" id="big">–</div>
+<p id="next">–</p></aside>
+</div></div>
+
+<section id="hours"><div class="wrap hours">
+<div><h2>Gym open and close times</h2><p class="sub">Walk-ins need an approved membership. Last headset check-out is 30 minutes before closing.</p></div>
+<div class="rows" id="rows" role="table" aria-label="Opening hours"></div>
+</div></section>
+
+<section id="plans"><div class="wrap">
+<h2>Membership fees</h2><p class="sub">Pay monthly, cancel any month. A one-time registration fee of ₹500 covers your headset hygiene kit and onboarding session.</p>
+<div class="plans">
+<article class="plan"><h3>Starter</h3><div class="price">₹999<small> / month</small></div><ul><li>12 sessions a month</li><li>Peak hours excluded</li><li>Shared headset</li></ul><a class="btn" href="#portal" data-plan="Starter">Choose Starter</a></article>
+<article class="plan hot"><h3>Core</h3><div class="price">₹1,799<small> / month</small></div><ul><li>Unlimited sessions</li><li>All hours, all worlds</li><li>Reserved headset slot</li><li>1 trainer check-in a month</li></ul><a class="btn" href="#portal" data-plan="Core">Choose Core</a></article>
+<article class="plan"><h3>Unlimited+</h3><div class="price">₹2,999<small> / month</small></div><ul><li>Everything in Core</li><li>Weekly 1-to-1 coaching</li><li>Bring one guest a week</li></ul><a class="btn" href="#portal" data-plan="Unlimited+">Choose Unlimited+</a></article>
+</div>
+<p class="fine">All fees are shown in Indian rupees and are due on the 1st of every month. Late payments are held for 5 days before access pauses.</p>
+</div></section>
+
+<section id="portal"><div class="wrap"><div class="portal">
+<div class="pgrid">
+<div><h2>Your member portal</h2><p class="sub">Register, track your approval, pay your fees and keep every receipt in one place.</p>
+<div class="perks">
+<div><b>Approval in 24 hours</b><p>We check your details and confirm by email. You can follow the status here.</p></div>
+<div><b>Pay in three taps</b><p>UPI, card or net banking. You get a receipt number immediately.</p></div>
+<div><b>Full payment history</b><p>Every payment, with date, method and receipt number.</p></div>
+</div></div>
+
+<div class="card">
+<div id="auth">
+<div class="tabs" role="tablist"><button role="tab" id="tr" aria-selected="true">Register</button><button role="tab" id="tl" aria-selected="false">Log in</button></div>
+<form id="fr" novalidate>
+<label for="rn">Full name</label><input id="rn" autocomplete="name" required>
+<label for="re">Email</label><input id="re" type="email" autocomplete="email" required>
+<label for="rp">Mobile number</label><input id="rp" type="tel" autocomplete="tel" required>
+<label for="rpl">Membership plan</label><select id="rpl"><option>Starter</option><option selected>Core</option><option>Unlimited+</option></select>
+<label for="rw">Password</label><input id="rw" type="password" autocomplete="new-password" minlength="6" required>
+<div class="msg" id="mr" role="alert"></div>
+<button class="btn" type="submit">Create account</button>
+</form>
+<form id="fl" class="hide" novalidate>
+<label for="le">Email</label><input id="le" type="email" autocomplete="email" required>
+<label for="lw">Password</label><input id="lw" type="password" autocomplete="current-password" required>
+<div class="msg" id="ml" role="alert"></div>
+<button class="btn" type="submit">Log in</button>
+</form>
+</div>
+
+<div class="dash hide" id="dash">
+<h3 id="dn">Welcome</h3><p class="who" id="dm"></p>
+<ol class="steps" id="steps"><li>Registered</li><li>Under review</li><li>Approved</li></ol>
+<div class="status">
+<div class="tile"><small>Approval status</small><br><span class="badge" id="ab"></span></div>
+<div class="tile"><small>Payment status</small><br><span class="badge" id="pb"></span></div>
+</div>
+<div class="fee"><div><small style="color:#5a6088">Fee due this month</small><br><strong id="amt">₹0</strong></div><button class="btn" id="pay" style="width:auto">Pay fees</button></div>
+<p class="hint" id="hint"></p>
+<button class="link" id="appr">Demo only: simulate admin approval</button>
+<h3 style="font-size:17px;margin-top:20px">Payment history</h3>
+<div class="scroll"><table class="tbl"><thead><tr><th>Date</th><th>Receipt</th><th>Method</th><th>Amount</th><th>Status</th></tr></thead><tbody id="hist"></tbody></table></div>
+<button class="btn alt" id="out">Log out</button>
+</div>
+</div>
+</div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 VR FITNESS. All rights reserved.</span><span>Questions about your membership? Ask at the front desk.</span></div></footer>
+
+<dialog id="dlg"><h3 style="font:700 22px var(--d);letter-spacing:-.03em">Pay membership fee</h3>
+<p style="color:#5a6088;margin-top:6px" id="dp"></p>
+<label class="opt"><input type="radio" name="m" value="UPI" checked>UPI</label>
+<label class="opt"><input type="radio" name="m" value="Card">Debit or credit card</label>
+<label class="opt"><input type="radio" name="m" value="Net banking">Net banking</label>
+<div style="display:flex;gap:10px;margin-top:22px"><button class="btn alt" style="background:transparent;color:#0e1240" id="dc">Cancel</button><button class="btn" id="dg">Confirm payment</button></div>
+<p class="hint" style="margin-top:14px">This is a demo checkout. No real money moves.</p></dialog>
+
+<script>
+const H=[["Monday","5:00","22:00"],["Tuesday","5:00","22:00"],["Wednesday","5:00","22:00"],["Thursday","5:00","22:00"],["Friday","5:00","22:00"],["Saturday","6:00","20:00"],["Sunday","6:00","12:00"]];
+const FEE={Starter:999,Core:1799,"Unlimited+":2999},REG=500;
+const $=id=>document.getElementById(id);
+const fmt=t=>{let[h,m]=t.split(":").map(Number);return(h%12||12)+":"+String(m).padStart(2,"0")+(h<12?" AM":" PM")};
+const mins=t=>{let[h,m]=t.split(":").map(Number);return h*60+m};
+const dayIdx=d=>(d.getDay()+6)%7;
+function renderHours(){const t=dayIdx(new Date());$("rows").innerHTML=H.map((r,i)=>`<div class="row${i===t?" today":""}" role="row"><span>${r[0]}${i===t?" (today)":""}</span><span>${fmt(r[1])} – ${fmt(r[2])}</span></div>`).join("")}
+function live(){const n=new Date(),i=dayIdx(n),c=n.getHours()*60+n.getMinutes(),[,o,x]=H[i];
+const open=c>=mins(o)&&c<mins(x);$("dot").className="dot"+(open?"":" off");
+$("stat").textContent=open?"Open now":"Closed now";
+if(open){$("big").textContent="Closes "+fmt(x);$("next").textContent="Come in and book a headset at the front desk."}
+else{let k=c<mins(o)?i:(i+1)%7;$("big").textContent="Opens "+fmt(H[k][1]);$("next").textContent=(k===i?"Today":H[k][0])+" from "+fmt(H[k][1])+" to "+fmt(H[k][2])+"."}}
+renderHours();live();setInterval(live,30000);
+
+let U=null,accounts={};
+const tabs=(w)=>{const r=w==="r";$("tr").setAttribute("aria-selected",r);$("tl").setAttribute("aria-selected",!r);$("fr").classList.toggle("hide",!r);$("fl").classList.toggle("hide",r)};
+$("tr").onclick=()=>tabs("r");$("tl").onclick=()=>tabs("l");
+document.querySelectorAll("[data-plan]").forEach(a=>a.addEventListener("click",()=>{$("rpl").value=a.dataset.plan;tabs("r")}));
+$("fr").onsubmit=e=>{e.preventDefault();const n=$("rn").value.trim(),m=$("re").value.trim().toLowerCase(),p=$("rp").value.trim(),w=$("rw").value;
+if(!n||!/^\S+@\S+\.\S+$/.test(m))return $("mr").textContent="Enter your name and a valid email address.";
+if(p.replace(/\D/g,"").length<10)return $("mr").textContent="Enter a 10-digit mobile number.";
+if(w.length<6)return $("mr").textContent="Use a password with at least 6 characters.";
+if(accounts[m])return $("mr").textContent="This email is already registered. Use Log in instead.";
+accounts[m]={n,m,p,w,plan:$("rpl").value,approved:false,paid:false,hist:[]};$("mr").textContent="";open(m)};
+$("fl").onsubmit=e=>{e.preventDefault();const a=accounts[$("le").value.trim().toLowerCase()];
+if(!a||a.w!==$("lw").value)return $("ml").textContent="Email or password is incorrect. Check both, or register first.";$("ml").textContent="";open(a.m)};
+function open(m){U=accounts[m];$("auth").classList.add("hide");$("dash").classList.remove("hide");draw()}
+function draw(){const a=U,due=FEE[a.plan]+(a.hist.length?0:REG);
+$("dn").textContent="Hi, "+a.n.split(" ")[0];$("dm").textContent=a.plan+" plan · "+a.m;
+const st=[...$("steps").children];st.forEach((s,i)=>s.className=a.approved?"done":(i<2?(i===1?"on":"done"):""));
+$("ab").textContent=a.approved?"Approved":"Pending approval";$("ab").className="badge "+(a.approved?"b-ok":"b-warn");
+$("pb").textContent=a.paid?"Paid":(a.approved?"Payment due":"Not due yet");$("pb").className="badge "+(a.paid?"b-ok":(a.approved?"b-bad":"b-warn"));
+$("amt").textContent="₹"+(a.paid?0:due).toLocaleString("en-IN");
+$("pay").disabled=!a.approved||a.paid;
+$("hint").textContent=a.paid?"You’re paid up for this month. Your next fee is due on the 1st.":a.approved?(a.hist.length?"":"Includes the one-time ₹500 registration fee."):"You can pay once we approve your registration, usually within 24 hours.";
+$("appr").classList.toggle("hide",a.approved);
+$("hist").innerHTML=a.hist.length?a.hist.map(h=>`<tr><td>${h.d}</td><td>${h.r}</td><td>${h.m}</td><td>₹${h.a.toLocaleString("en-IN")}</td><td><span class="badge b-ok" style="margin:0;padding:3px 10px">Paid</span></td></tr>`).join(""):`<tr><td colspan="5" style="color:#5a6088">No payments yet. Your receipts appear here after you pay.</td></tr>`}
+$("appr").onclick=()=>{U.approved=true;draw()};
+$("pay").onclick=()=>{const due=FEE[U.plan]+(U.hist.length?0:REG);$("dp").textContent="You’re paying ₹"+due.toLocaleString("en-IN")+" for the "+U.plan+" plan.";$("dlg").showModal()};
+$("dc").onclick=()=>$("dlg").close();
+$("dg").onclick=()=>{const due=FEE[U.plan]+(U.hist.length?0:REG),m=document.querySelector('input[name=m]:checked').value;
+U.hist.unshift({d:new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}),r:"VRF-"+Math.floor(100000+Math.random()*900000),m,a:due});U.paid=true;$("dlg").close();draw()};
+$("out").onclick=()=>{U=null;$("dash").classList.add("hide");$("auth").classList.remove("hide");tabs("l")};
+</script>
+</body>
+</html>
